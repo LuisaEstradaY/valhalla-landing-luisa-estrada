@@ -1,186 +1,387 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth scroll-pt-16">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Valhalla · Startup</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valhalla · Startup</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
 
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
-  <style type="text/tailwindcss">
-    @layer utilities {
-      /* Fondos */
-      .bg-bg        { background-color: #0D121C; }
-      .bg-surface   { background-color: #1C2333; }
-      .bg-footer    { background-color: #1E293B; }
-      .bg-accent    { background-color: #D6F98A; }
+       <style type="text/tailwindcss">
+        @layer utilities {
+            /* Fondos */
+            .bg-bg        { background-color: #0D121C; }
+            .bg-surface   { background-color: #1C2333; }
+            .bg-footer    { background-color: #1E293B; }
+            .bg-accent    { background-color: #D6F98A; }
 
-      /* Textos */
-      .text-text      { color: #FFFFFF; }
-      .text-muted     { color: #8A93A6; }
-      .text-accent    { color: #D6F98A; }
-      .text-on-accent { color: #0D121C; }
-      .text-error     { color: #FF6B6B; }
+            /* Textos */
+            .text-text      { color: #FFFFFF; }
+            .text-muted     { color: #8A93A6; }
+            .text-accent    { color: #D6F98A; }
+            .text-on-accent { color: #0D121C; }
+            .text-error     { color: #FF6B6B; }
 
-     /* Tamaños */
-    .text-display { @apply text-4xl leading-tight md:text-6xl; }
+            /* Tamaños */
+            .text-display { @apply text-4xl leading-tight md:text-6xl; }
 
-      /* Fuente y radios */
-      .font-inter   { font-family: 'Inter', sans-serif; }
-      .rounded-pill { border-radius: 999px; }
-      .rounded-card { border-radius: 20px; }
+            /* Fuente y radios */
+            .font-inter   { font-family: 'Inter', sans-serif; }
+            .rounded-pill { border-radius: 999px; }
+            .rounded-card { border-radius: 20px; }
 
-      /* Contenedor */
-      .page-container { @apply mx-auto max-w-6xl px-4; }
+            /* Contenedor */
+            .page-container { @apply mx-auto max-w-6xl px-4; }
 
-      /* Sección */
-    .page-section  { @apply py-20 md:py-28; }
-     .section-tag  { @apply text-xs font-bold uppercase tracking-widest text-[#D6F98A]; }
-    .section-title { @apply mt-3 text-3xl font-bold leading-tight md:text-4xl; }
-    .section-text  { @apply mt-4 text-sm leading-relaxed text-[#8A93A6] md:text-base; }
+            /* Sección */
+            .page-section  { @apply py-20 md:py-28; }
+            .section-tag   { @apply text-xs font-bold uppercase tracking-widest text-[#D6F98A]; }
+            .section-title { @apply mt-3 text-3xl font-bold leading-tight md:text-4xl; }
+            .section-text  { @apply mt-4 text-sm leading-relaxed text-[#8A93A6] md:text-base; }
 
-    .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-[#D6F98A] px-6 py-3
-           text-sm font-bold text-[#0D121C] transition hover:brightness-95
-           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6F98A]
-           focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D121C];
-  }
-    }
-  </style>
+            /* Botón principal */
+            .btn-primary {
+                @apply inline-flex items-center gap-2 rounded-full bg-[#D6F98A] px-6 py-3
+                       text-sm font-bold text-[#0D121C] transition hover:brightness-95
+                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6F98A]
+                       focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D121C];
+            }
+
+            /* Enlaces del footer */
+            .footer-link {
+                @apply inline-block rounded-full py-2 text-xs text-[#8A93A6] transition duration-200
+                       hover:text-[#D6F98A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6F98A];
+            }
+        }
+    </style>
 </head>
 
-<body class="bg-bg font-inter text-text antialiased">
-  <header id="home" class="sticky top-0 z-50 border-b border-white/5 bg-bg/95 backdrop-blur">
-    <div class="page-container relative flex items-center justify-between py-3">
-      <a href="#home" class="rounded-pill text-xl font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-        <span class="text-accent">Valhalla</span>
-      </a>
 
-      <nav aria-label="Navegación principal">
-        <input type="checkbox" id="menu-toggle" class="peer hidden">
-        <label for="menu-toggle" class="cursor-pointer text-2xl md:hidden" aria-label="Abrir menú">☰</label>
+<body id="home" class="bg-bg font-inter text-text antialiased">
+        <header class="sticky top-0 z-50 border-b border-white/5 bg-bg/95 backdrop-blur">        <div class="page-container relative flex items-center justify-between py-3">
+            <a href="#home"
+                class="rounded-pill text-xl font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <span class="text-accent">Valhalla</span>
+            </a>
 
-        <ul class="absolute inset-x-0 top-full hidden flex-col gap-1 border-b border-white/5 bg-bg px-3 pb-5 pt-2 peer-checked:flex
+            <nav aria-label="Navegación principal">
+                <input type="checkbox" id="menu-toggle" class="peer hidden">
+                <label for="menu-toggle" class="cursor-pointer text-2xl md:hidden" aria-label="Abrir menú">☰</label>
+
+                <ul class="absolute inset-x-0 top-full hidden flex-col gap-1 border-b border-white/5 bg-bg px-3 pb-5 pt-2 peer-checked:flex
                    md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0">
-          <li><a href="#home" class="block py-2 text-muted hover:text-accent">Inicio</a></li>
-          <li><a href="#about" class="block py-2 text-muted hover:text-accent">Nosotros</a></li>
-          <li><a href="#services" class="block py-2 text-muted hover:text-accent">Servicios</a></li>
-          <li><a href="#faq" class="block py-2 text-muted hover:text-accent">Preguntas</a></li>
-          <li><a href="#testimonials" class="block py-2 text-muted hover:text-accent">Testimonios</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main>
-         <section id="hero" class="hero bg-hero-decoration py-20 text-center md:py-32" aria-labelledby="hero-title">
+                    <li><a href="#home" class="block py-2 text-muted hover:text-accent">Inicio</a></li>
+                    <li><a href="#about" class="block py-2 text-muted hover:text-accent">Nosotros</a></li>
+                    <li><a href="#services" class="block py-2 text-muted hover:text-accent">Servicios</a></li>
+                    <li><a href="#faq" class="block py-2 text-muted hover:text-accent">Preguntas</a></li>
+                    <li><a href="#testimonials" class="block py-2 text-muted hover:text-accent">Testimonios</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="hero" class="hero bg-hero-decoration py-20 text-center md:py-32" aria-labelledby="hero-title">
             <div class="page-container">
-                    <h1 id="hero-title" class="hero-title mx-auto max-w-7xl text-display font-bold">
-                        <span class="text-accent md:block">Soluciones inteligentes para hacer crecer</span>
-                        <span class="md:block">tu negocio en linea</span>
-                    </h1>
+                <h1 id="hero-title" class="hero-title mx-auto max-w-7xl text-display font-bold">
+                    <span class="text-accent md:block">Soluciones inteligentes para hacer crecer</span>
+                    <span class="md:block">tu negocio en linea</span>
+                </h1>
 
-                    <p class="hero-text mx-auto mt-6 max-w-lg text-sm leading-relaxed text-muted md:text-base">
-                     Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.
-                    </p>
+                <p class="hero-text mx-auto mt-6 max-w-lg text-sm leading-relaxed text-muted md:text-base">
+                    Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar
+                    software confiable.
+                </p>
 
-        <form class="hero-form mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row sm:flex-wrap" action="#hero">
+                <form class="hero-form mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row sm:flex-wrap"
+                    action="#hero">
 
-  <label for="hero-email" class="sr-only">Correo electrónico</label>
+                    <label for="hero-email" class="sr-only">Correo electrónico</label>
 
-  <input id="hero-email" name="email" type="email" required autocomplete="email"
-         placeholder="tucorreo@ejemplo.com"
-         class="peer w-full rounded-pill bg-surface px-5 py-3 text-sm text-text placeholder:text-muted
+                    <input id="hero-email" name="email" type="email" required autocomplete="email"
+                        placeholder="tucorreo@ejemplo.com" class="peer w-full rounded-pill bg-surface px-5 py-3 text-sm text-text placeholder:text-muted
                 outline-none ring-1 ring-white/10 focus:ring-2 focus:ring-[#D6F98A]
                 [&:user-invalid]:ring-2 [&:user-invalid]:ring-[#FF6B6B]
                 sm:w-auto sm:min-w-0 sm:flex-1">
 
-  <button type="submit"
-          class="rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition
+                    <button type="submit" class="rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition
                  hover:brightness-95 focus-visible:outline-none focus-visible:ring-2
                  focus-visible:ring-[#D6F98A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D121C]">
-            Suscribirme
-                </button>
-        </form>
-     </div>
+                        Suscribirme
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section id="about" class="about page-section" aria-labelledby="about-title">
+            <div class="page-container grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+                <div class="about-content">
+                    <p class="section-tag">Nosotros</p>
+                    <h2 id="about-title" class="section-title">El mejor lugar para auditar tu software</h2>
+                    <p class="section-text max-w-md">
+                        Combinamos revisiones humanas y herramientas automáticas para encontrar errores,
+                        vulnerabilidades y deuda técnica. Te entregamos un reporte claro, con prioridades y pasos
+                        concretos para corregir.
+                    </p>
+
+                    <a href="#services" class="btn-primary mt-8">
+                        Conoce más <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+                <img src="assets/img/software-developer.jpg" width="560" height="420" loading="lazy"
+                    alt="Ilustración de dos personas trabajando con sus portátiles en un escritorio compartido de coworking, con lámparas y una planta."
+                    class="about-image h-auto w-full rounded-card border border-white/5">
+            </div>
+        </section>
+
+        <section id="services" class="services page-section" aria-labelledby="services-title">
+            <div class="page-container grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+
+                <div class="services-content">
+                    <p class="section-tag">Cómo funciona</p>
+                    <h2 id="services-title" class="section-title">Acompañamos a equipos en toda Latinoamérica</h2>
+                    <p class="section-text max-w-md">
+                        Startups, agencias y áreas de TI confían en nosotros para mantener su software sano mientras
+                        crecen.
+                    </p>
+                </div>
+
+                <ul class="service-list flex flex-col gap-4">
+
+                    <li
+                        class="service-card flex items-start gap-4 rounded-card bg-surface p-5 ring-1 ring-white/5 transition duration-200
+                 hover:-translate-y-1 hover:ring-[#D6F98A]/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <span
+                            class="service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent"
+                            aria-hidden="true">
+                            <path d="M12 3v12" />
+                            <path d="m7 8 5-5 5 5" />
+                            <path d="M5 21h14" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="text-sm font-semibold md:text-base">Publicación</h3>
+                            <p class="mt-1 text-sm text-muted">Planea, revisa y publica cada versión con controles de
+                                calidad automáticos.</p>
+                        </div>
+                    </li>
+
+                    <li
+                        class="service-card flex items-start gap-4 rounded-card bg-surface p-5 ring-1 ring-white/5 transition duration-200
+                 hover:-translate-y-1 hover:ring-[#D6F98A]/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <span
+                            class="service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent"
+                            aria-hidden="true">
+                            <path d="M4 20V10" />
+                            <path d="M10 20V4" />
+                            <path d="M16 20v-7" />
+                            <path d="M22 20H2" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="text-sm font-semibold md:text-base">Analítica</h3>
+                            <p class="mt-1 text-sm text-muted">Mide el rendimiento de tu aplicación y recibe reportes
+                                fáciles de entender.</p>
+                        </div>
+                    </li>
+
+                    <li
+                        class="service-card flex items-start gap-4 rounded-card bg-surface p-5 ring-1 ring-white/5 transition duration-200
+                 hover:-translate-y-1 hover:ring-[#D6F98A]/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                        <span
+                            class="service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent"
+                            aria-hidden="true">
+                            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="text-sm font-semibold md:text-base">Acompañamiento</h3>
+                            <p class="mt-1 text-sm text-muted">Un auditor asignado resuelve tus dudas y revisa contigo
+                                cada hallazgo.</p>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+<section id="faq" class="faq page-section" aria-labelledby="faq-title">
+    <div class="page-container grid gap-12 md:grid-cols-2 lg:gap-16">
+        <div class="faq-list">
+            <h2 id="faq-title" class="text-heading font-bold">Preguntas frecuentes</h2>
+
+            <div class="mt-6 border-t border-white/10">
+
+                <details class="faq-item group border-b border-white/10">
+                    <summary
+                        class="faq-question flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-sm font-medium transition duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
+                        ¿Cómo me registro en el servicio?
+                        <span
+                            class="faq-icon flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent transition duration-200 group-open:rotate-45"
+                            aria-hidden="true">+</span>
+                    </summary>
+                    <p class="pb-5 text-sm leading-relaxed text-muted">
+                        Déjanos tu correo y un asesor te contactará en menos de 24 horas.
+                    </p>
+                </details>
+
+                <details class="faq-item group border-b border-white/10">
+                    <summary
+                        class="faq-question flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-sm font-medium transition duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
+                        ¿Qué debo preparar antes de empezar?
+                        <span
+                            class="faq-icon flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent transition duration-200 group-open:rotate-45"
+                            aria-hidden="true">+</span>
+                    </summary>
+                    <p class="pb-5 text-sm leading-relaxed text-muted">
+                        Acceso de lectura a tu repositorio y una breve descripción de tu producto.
+                    </p>
+                </details>
+
+                <details class="faq-item group border-b border-white/10">
+                    <summary
+                        class="faq-question flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between gap-4 rounded-lg py-4 text-sm font-medium transition duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-details-marker]:hidden">
+                        ¿Mi empresa necesita un equipo técnico propio?
+                        <span
+                            class="faq-icon flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent transition duration-200 group-open:rotate-45"
+                            aria-hidden="true">+</span>
+                    </summary>
+                    <p class="pb-5 text-sm leading-relaxed text-muted">
+                        No. Nuestro reporte está pensado para que cualquier persona del negocio entienda las prioridades.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+         <div class="newsletter">
+         
+          <h2 class="text-xl font-bold md:text-2xl">¿Cómo podemos ayudarte?</h2>
+          <p class="section-text mt-3">Suscríbete a nuestro boletín y recibe novedades
+sobre seguridad y buenas prácticas.</p>
+          
+            <form class="hero-form mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row sm:flex-wrap"
+                    action="#hero">
+
+                    <label for="hero-email" class="sr-only">Correo electrónico</label>
+
+                    <input id="hero-email" name="email" type="email" required autocomplete="email"
+                        placeholder="tucorreo@ejemplo.com" class="peer w-full rounded-pill bg-surface px-5 py-3 text-sm text-text placeholder:text-muted
+                outline-none ring-1 ring-white/10 focus:ring-2 focus:ring-[#D6F98A]
+                [&:user-invalid]:ring-2 [&:user-invalid]:ring-[#FF6B6B]
+                sm:w-auto sm:min-w-0 sm:flex-1">
+
+                    <button type="submit" class="rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition
+                 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2
+                 focus-visible:ring-[#D6F98A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D121C]">
+                        Suscribirme
+                    </button>
+                </form>
+        </div>
+    </div>
 </section>
 
-<section id="about" class="about page-section" aria-labelledby="about-title">
-      <div class="page-container grid items-center gap-10 md:grid-cols-2 lg:gap-16">
-        <div class="about-content">
-          <p class="section-tag">Nosotros</p>
-          <h2 id="about-title" class="section-title">El mejor lugar para auditar tu software</h2>
-          <p class="section-text max-w-md">
-Combinamos revisiones humanas y herramientas automáticas para encontrar errores, vulnerabilidades y deuda técnica. Te entregamos un reporte claro, con prioridades y pasos concretos para corregir.       
-          </p>
-        
-          <a href="#services" class="btn-primary mt-8">
-            Conoce más <span aria-hidden="true">→</span>
-          </a>
+<section id="testimonials" class="testimonials page-section" aria-labelledby="testimonials-title">
+      <div class="page-container">
+       
+        <p class="section-tag">Opiniones</p>
+        <h2 id="testimonials-title" class="section-title">Lo que dicen nuestros clientes</h2>
+<div
+          class="testimonial-track -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+         
+          <article id="testimonial-1"
+            class="testimonial-card testimonial-card--featured w-[85%] shrink-0 scroll-mt-28 snap-start rounded-card bg-accent p-6 text-on-accent transition duration-200 hover:-translate-y-1 sm:w-[60%] lg:w-auto">
+            <figure>
+              <figcaption class="flex items-center gap-3">
+               
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-bg text-xs font-semibold text-text"
+                  aria-hidden="true">LM</span>
+                <span>
+                  <span class="block text-sm font-semibold">Amelia Ortiz</span>
+                  <span class="block text-xs">Gerente general</span>
+                </span>
+              </figcaption>
+              <blockquote class="mt-4 text-sm leading-relaxed">
+                <p>“Encontraron en una semana problemas que
+llevábamos meses sin ver. El reporte fue clarísimo."</p>
+              </blockquote>
+            </figure>
+          </article>
+
+          <article id="testimonial-2"
+            class="testimonial-card w-[85%] shrink-0 scroll-mt-28 snap-start rounded-card bg-surface p-6 transition duration-200 hover:-translate-y-1 sm:w-[60%] lg:w-auto">
+            <figure>
+              <figcaption class="flex items-center gap-3">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-xs font-semibold text-on-accent"
+                  aria-hidden="true">AC</span>
+                <span>
+                  <span class="block text-sm font-semibold">Jacobo Restrepo</span>
+                  <span class="block text-xs text-muted">CTO</span>
+                </span>
+              </figcaption>
+              <blockquote class="mt-4 text-sm leading-relaxed text-muted">
+                <p>“Su revisión nos ayudó a lanzar la nueva versión sin incidentes.
+Ahora auditamos cada trimestre.”</p>
+              </blockquote>
+            </figure>
+          </article>
+
+          <article id="testimonial-3"
+            class="testimonial-card w-[85%] shrink-0 scroll-mt-28 snap-start rounded-card bg-surface p-6 transition duration-200 hover:-translate-y-1 sm:w-[60%] lg:w-auto">
+            <figure>
+              <figcaption class="flex items-center gap-3">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-xs font-semibold text-on-accent"
+                  aria-hidden="true">SR</span>
+                <span>
+                  <span class="block text-sm font-semibold">Mariana Quintero</span>
+                  <span class="block text-xs text-muted">Líder de producto</span>
+                </span>
+              </figcaption>
+              <blockquote class="mt-4 text-sm leading-relaxed text-muted">
+                <p>“Por fin un reporte técnico que todo el equipo
+entiende. Las prioridades quedaron claras desde el día uno.”</p>
+              </blockquote>
+            </figure>
+          </article>
         </div>
+
         
-        <img src="assets/img/software-developer.jpg" width="560" height="420" loading="lazy"
-             alt="Ilustración de dos personas trabajando con sus portátiles en un escritorio compartido de coworking, con lámparas y una planta."
-             class="about-image h-auto w-full rounded-card border border-white/5">
+        <ul class="carousel-dots mt-6 flex justify-center gap-3 lg:hidden">
+          <li><a href="#testimonial-1"
+              class="carousel-dot flex h-11 w-11 items-center justify-center rounded-pill bg-surface text-xs font-semibold transition duration-200 hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-90"
+              aria-label="Ver opinión 1 de 3">1</a></li>
+          <li><a href="#testimonial-2"
+              class="carousel-dot flex h-11 w-11 items-center justify-center rounded-pill bg-surface text-xs font-semibold transition duration-200 hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-90"
+              aria-label="Ver opinión 2 de 3">2</a></li>
+          <li><a href="#testimonial-3"
+              class="carousel-dot flex h-11 w-11 items-center justify-center rounded-pill bg-surface text-xs font-semibold transition duration-200 hover:bg-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-90"
+              aria-label="Ver opinión 3 de 3">3</a></li>
+        </ul>
       </div>
     </section>
+    </main>
 
-   <section id="services" class="services page-section" aria-labelledby="services-title">
-  <div class="page-container grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+       <footer class="site-footer bg-footer py-6">
+        <div class="page-container flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left">
+            <p class="text-xs text-muted">© 2026 Valhalla. Todos los derechos reservados</p>
 
-    <div class="services-content">
-      <p class="section-tag">Cómo funciona</p>
-      <h2 id="services-title" class="section-title">Acompañamos a equipos en toda Latinoamérica</h2>
-      <p class="section-text max-w-md">
-        Startups, agencias y áreas de TI confían en nosotros para mantener su software sano mientras crecen.
-      </p>
-    </div>
-
-    <ul class="service-list flex flex-col gap-4">
-
-      <li class="service-card flex items-start gap-4 rounded-card bg-surface p-5 ring-1 ring-white/5 transition duration-200
-                 hover:-translate-y-1 hover:ring-[#D6F98A]/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-        <span class="service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent" aria-hidden="true">
-            <path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/>
-          </svg>
-        </span>
-        <div>
-          <h3 class="text-sm font-semibold md:text-base">Publicación</h3>
-          <p class="mt-1 text-sm text-muted">Planea, revisa y publica cada versión con controles de calidad automáticos.</p>
+            <nav aria-label="Enlaces del pie de página">
+                <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1">
+                    <li><a href="#about" class="footer-link">Nosotros</a></li>
+                    <li><a href="#services" class="footer-link">Servicios</a></li>
+                    <li><a href="#testimonials" class="footer-link">Opiniones</a></li>
+                    <li><a href="#home" class="footer-link">Volver arriba <span aria-hidden="true">↑</span></a></li>
+                </ul>
+            </nav>
         </div>
-      </li>
+    </footer>
 
-      <li class="service-card flex items-start gap-4 rounded-card bg-surface p-5 ring-1 ring-white/5 transition duration-200
-                 hover:-translate-y-1 hover:ring-[#D6F98A]/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-        <span class="service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent" aria-hidden="true">
-            <path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>
-          </svg>
-        </span>
-        <div>
-          <h3 class="text-sm font-semibold md:text-base">Analítica</h3>
-          <p class="mt-1 text-sm text-muted">Mide el rendimiento de tu aplicación y recibe reportes fáciles de entender.</p>
-        </div>
-      </li>
-
-      <li class="service-card flex items-start gap-4 rounded-card bg-surface p-5 ring-1 ring-white/5 transition duration-200
-                 hover:-translate-y-1 hover:ring-[#D6F98A]/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-        <span class="service-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-pill bg-accent text-on-accent" aria-hidden="true">
-            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>
-          </svg>
-        </span>
-        <div>
-          <h3 class="text-sm font-semibold md:text-base">Acompañamiento</h3>
-          <p class="mt-1 text-sm text-muted">Un auditor asignado resuelve tus dudas y revisa contigo cada hallazgo.</p>
-        </div>
-      </li>
-
-    </ul>
-  </div>
-</section>
-  </main>
 </body>
+
 </html>
