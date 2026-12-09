@@ -37,6 +37,19 @@
 
       /* Contenedor */
       .page-container { @apply mx-auto max-w-6xl px-4; }
+
+      /* Sección */
+    .page-section  { @apply py-20 md:py-28; }
+     .section-tag  { @apply text-xs font-bold uppercase tracking-widest text-[#D6F98A]; }
+    .section-title { @apply mt-3 text-3xl font-bold leading-tight md:text-4xl; }
+    .section-text  { @apply mt-4 text-sm leading-relaxed text-[#8A93A6] md:text-base; }
+
+    .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-[#D6F98A] px-6 py-3
+           text-sm font-bold text-[#0D121C] transition hover:brightness-95
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6F98A]
+           focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D121C];
+  }
     }
   </style>
 </head>
@@ -93,9 +106,34 @@
             Suscribirme
                 </button>
         </form>
+     </div>
+</section>
 
-                </div>
-     </section>
+<section id="about" class="about page-section" aria-labelledby="about-title">
+      <div class="page-container grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+        <div class="about-content">
+          <p class="section-tag">Nosotros</p>
+          <h2 id="about-title" class="section-title">El mejor lugar para auditar tu software</h2>
+          <p class="section-text max-w-md">
+Combinamos revisiones humanas y herramientas automáticas para encontrar errores, vulnerabilidades y deuda técnica. Te entregamos un reporte claro, con prioridades y pasos concretos para corregir.       
+          </p>
+        
+          <a href="#services" class="btn-primary mt-8">
+            Conoce más <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        
+        <img src="assets/img/software-developer.jpg" width="560" height="420" loading="lazy"
+             alt="Ilustración de dos personas trabajando con sus portátiles en un escritorio compartido de coworking, con lámparas y una planta."
+             class="about-image h-auto w-full rounded-card border border-white/5">
+      </div>
+    </section>
+
+    <section id="servicios" class="servicios page-section" aria-labelledby="servicios-title">
+        <div class="page-container grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <p class="section-tag"></p>
+        </div>
+    </section>
   </main>
 </body>
 </html>
