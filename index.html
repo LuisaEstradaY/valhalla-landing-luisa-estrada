@@ -27,6 +27,8 @@
       .text-on-accent { color: #0D121C; }
       .text-error     { color: #FF6B6B; }
 
+     /* Tamaños */
+    .text-display { @apply text-4xl leading-tight md:text-6xl; }
 
       /* Fuente y radios */
       .font-inter   { font-family: 'Inter', sans-serif; }
@@ -61,5 +63,39 @@
       </nav>
     </div>
   </header>
+  <main>
+         <section id="hero" class="hero bg-hero-decoration py-20 text-center md:py-32" aria-labelledby="hero-title">
+            <div class="page-container">
+                    <h1 id="hero-title" class="hero-title mx-auto max-w-7xl text-display font-bold">
+                        <span class="text-accent md:block">Soluciones inteligentes para hacer crecer</span>
+                        <span class="md:block">tu negocio en linea</span>
+                    </h1>
+
+                    <p class="hero-text mx-auto mt-6 max-w-lg text-sm leading-relaxed text-muted md:text-base">
+                     Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.
+                    </p>
+
+        <form class="hero-form mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row sm:flex-wrap" action="#hero">
+
+  <label for="hero-email" class="sr-only">Correo electrónico</label>
+
+  <input id="hero-email" name="email" type="email" required autocomplete="email"
+         placeholder="tucorreo@ejemplo.com"
+         class="peer w-full rounded-pill bg-surface px-5 py-3 text-sm text-text placeholder:text-muted
+                outline-none ring-1 ring-white/10 focus:ring-2 focus:ring-[#D6F98A]
+                [&:user-invalid]:ring-2 [&:user-invalid]:ring-[#FF6B6B]
+                sm:w-auto sm:min-w-0 sm:flex-1">
+
+  <button type="submit"
+          class="rounded-pill bg-accent px-6 py-3 text-sm font-bold text-on-accent transition
+                 hover:brightness-95 focus-visible:outline-none focus-visible:ring-2
+                 focus-visible:ring-[#D6F98A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D121C]">
+            Suscribirme
+                </button>
+        </form>
+
+                </div>
+     </section>
+  </main>
 </body>
 </html>
